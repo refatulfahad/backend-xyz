@@ -1,0 +1,24 @@
+
+using '../main.bicep'
+
+param environment = 'xyz-dev'
+
+param location = 'Canada Central'
+
+param resourceGroupName = 'learning-dev-rg'
+
+param appServiceName = 'learning-api-dev'
+
+param appServicePlanName = 'learning-plan-dev'
+
+param appInsightsName = 'learning-api-dev-insights'
+
+param appServicePlanSkuName = 'F1'
+
+param appServicePlanSkuTier = 'Free'
+
+param isLinux = true
+
+param linuxFxVersion = 'DOTNETCORE|10.0'
+
+param aspNetCoreEnvironment = 'Development'
