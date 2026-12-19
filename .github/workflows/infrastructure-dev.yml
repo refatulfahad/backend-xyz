@@ -33,7 +33,7 @@ jobs:
 
       - name: Validate Bicep
         run: |
-          az bicep build --file infra/main.bicep
+          az bicep build --file .github/infra/main.bicep
 
       - name: Preview Infrastructure Changes
         run: |
