@@ -40,8 +40,8 @@ jobs:
           az deployment sub what-if \
             --name learning-dev-preview \
             --location southeastasia \
-            --template-file infra/main.bicep \
-            --parameters infra/environments/dev.bicepparam
+            --template-file .github/infra/main.bicep \
+            --parameters .github/infra/environments/dev.bicepparam
 
       - name: Apply Infrastructure Changes
         if: ${{ inputs.apply == true }}
@@ -49,5 +49,5 @@ jobs:
           az deployment sub create \
             --name learning-dev-deployment \
             --location southeastasia \
-            --template-file infra/main.bicep \
-            --parameters infra/environments/dev.bicepparam
+            --template-file .github/infra/main.bicep \
+            --parameters .github/infra/environments/dev.bicepparam
