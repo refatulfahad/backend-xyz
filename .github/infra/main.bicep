@@ -5,7 +5,7 @@ targetScope = 'subscription'
 param environment string
 
 @description('Azure region for the resource group')
-param location string = 'southeastasia'
+param location string = 'canadacentral'
 
 @description('Azure region for the App Service')
 param appLocation string = 'southeastasia'
