@@ -1,5 +1,5 @@
 
-param location string
+param appLocation string
 param environment string
 
 param appServiceName string
@@ -17,7 +17,7 @@ param appInsightsConnectionString string
 // App Service Plan
 resource plan 'Microsoft.Web/serverfarms@2023-12-01' = {
   name: appServicePlanName
-  location: location
+  location: appLocation
   kind: isLinux ? 'linux' : 'app'
   sku: {
     name: appServicePlanSkuName
@@ -37,7 +37,7 @@ resource plan 'Microsoft.Web/serverfarms@2023-12-01' = {
 // App Service
 resource app 'Microsoft.Web/sites@2023-12-01' = {
   name: appServiceName
-  location: location
+  location: appLocation
   kind: isLinux ? 'app,linux' : 'app'
 
   // System-assigned Managed Identity

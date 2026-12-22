@@ -4,8 +4,14 @@ targetScope = 'subscription'
 @description('Deployment environment')
 param environment string
 
-@description('Azure region for the resources')
+@description('Azure region for the resource group')
 param location string = 'southeastasia'
+
+@description('Azure region for the App Service')
+param appLocation string = 'southeastasia'
+
+@description('Azure region for monitoring applications (Log Analytics and Application Insights)')
+param monitoringLocation string = 'canadacentral'
 
 @description('Resource Group name')
 param resourceGroupName string
@@ -50,7 +56,7 @@ module monitoring './modules/app-insights.bicep' = {
   name: 'monitoring-${environment}'
   scope: rg
   params: {
-    location: location
+    monitoringLocation: monitoringLocation
     appInsightsName: appInsightsName
     logAnalyticsWorkspaceName: '${appInsightsName}-law'
   }
@@ -61,7 +67,7 @@ module api './modules/app-service.bicep' = {
   name: 'app-service-${environment}'
   scope: rg
   params: {
-    location: location
+    appLocation: appLocation
     environment: environment
     appServiceName: appServiceName
     appServicePlanName: appServicePlanName
