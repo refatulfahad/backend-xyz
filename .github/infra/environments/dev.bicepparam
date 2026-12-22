@@ -3,7 +3,7 @@ using '../main.bicep'
 
 param environment = 'xyz-dev'
 
-param location = 'Canada Central'
+param location = 'Southeast Asia'
 
 param resourceGroupName = 'learning-dev-rg'
 
