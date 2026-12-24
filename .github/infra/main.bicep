@@ -13,6 +13,9 @@ param appLocation string = 'southeastasia'
 @description('Azure region for monitoring applications (Log Analytics and Application Insights)')
 param monitoringLocation string = 'canadacentral'
 
+@description('Azure region for the Static Web App')
+param staticWebAppLocation string = 'southeastasia'
+
 @description('Resource Group name')
 param resourceGroupName string
 
@@ -80,8 +83,20 @@ module api './modules/app-service.bicep' = {
   }
 }
 
+
+module staticWebApp './modules/static-web-app.bicep' = {
+  name: 'static-web-app-dev'
+  scope: rg
+  params: {
+    staticWebAppLocation: staticWebAppLocation
+  }
+}
+
+
 // Outputs for future deployments
 output resourceGroupName string = rg.name
 output appServiceName string = api.outputs.appServiceName
 output appServicePrincipalId string = api.outputs.principalId
 output appInsightsName string = monitoring.outputs.appInsightsName
+output frontendName string = staticWebApp.outputs.name
+output frontendUrl string = 'https://${staticWebApp.outputs.defaultHostname}'
