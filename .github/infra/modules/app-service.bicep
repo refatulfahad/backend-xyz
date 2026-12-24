@@ -1,4 +1,3 @@
-
 param appLocation string
 param environment string
 
