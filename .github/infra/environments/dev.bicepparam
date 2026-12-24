@@ -9,7 +9,7 @@ param monitoringLocation = 'canadacentral'
 
 param resourceGroupName = 'learning-dev-rg'
 
-param staticWebAppLocation = 'southeastasia'
+param staticWebAppLocation = 'eastasia'
 
 param appServiceName = 'learning-api-dev-xyz'
 

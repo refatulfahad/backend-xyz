@@ -14,7 +14,7 @@ param appLocation string = 'southeastasia'
 param monitoringLocation string = 'canadacentral'
 
 @description('Azure region for the Static Web App')
-param staticWebAppLocation string = 'southeastasia'
+param staticWebAppLocation string = 'eastasia'
 
 @description('Resource Group name')
 param resourceGroupName string
