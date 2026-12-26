@@ -19,6 +19,10 @@ jobs:
     runs-on: ubuntu-latest
 
     environment: xyz-dev
+    
+    env:
+      POSTGRES_ADMIN_USERNAME: ${{ vars.POSTGRES_ADMIN_USERNAME }}
+      POSTGRES_ADMIN_PASSWORD: ${{ secrets.POSTGRES_ADMIN_PASSWORD }}
 
     steps:
       - name: Checkout
@@ -33,7 +37,7 @@ jobs:
 
       - name: Validate Bicep
         run: |
-          az bicep build --file infra/main.bicep
+          az bicep build --file .github/infra/main.bicep
 
       - name: Preview Infrastructure Changes
         run: |

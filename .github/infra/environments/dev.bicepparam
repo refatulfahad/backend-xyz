@@ -26,3 +26,13 @@ param isLinux = true
 param linuxFxVersion = 'DOTNETCORE|10.0'
 
 param aspNetCoreEnvironment = 'Development'
+
+param postgresServerName = 'learning-postgres-dev'
+
+param appDatabaseName = 'app-db-dev'
+
+param keycloakDatabaseName = 'keycloak-db-dev'
+
+param postgresAdminUsername = readEnvironmentVariable('POSTGRES_ADMIN_USERNAME','')
+
+param postgresAdminPassword = readEnvironmentVariable('POSTGRES_ADMIN_PASSWORD','')

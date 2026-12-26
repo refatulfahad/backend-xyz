@@ -1,6 +1,15 @@
 
 targetScope = 'subscription'
 
+param postgresServerName string
+param appDatabaseName string
+param keycloakDatabaseName string
+
+param postgresAdminUsername string
+
+@secure()
+param postgresAdminPassword string
+
 @description('Deployment environment')
 param environment string
 
@@ -84,6 +93,7 @@ module api './modules/app-service.bicep' = {
 }
 
 
+// 4. Deploy Static Web App
 module staticWebApp './modules/static-web-app.bicep' = {
   name: 'static-web-app-dev'
   scope: rg
@@ -92,6 +102,28 @@ module staticWebApp './modules/static-web-app.bicep' = {
   }
 }
 
+// 5. Deploy PostgreSQL Flexible Server
+module postgres './modules/postgres.bicep' = {
+  name: 'postgres-dev'
+  scope: rg
+
+  params: {
+    serverName: postgresServerName
+    location: location
+
+    administratorLogin: postgresAdminUsername
+    administratorPassword: postgresAdminPassword
+
+    appDatabaseName: appDatabaseName
+    keycloakDatabaseName: keycloakDatabaseName
+
+    postgresVersion: '17'
+    skuName: 'Standard_B1ms'
+    storageSizeGB: 32
+  }
+}
+
+output postgresServerFqdn string = postgres.outputs.serverFqdn
 
 // Outputs for future deployments
 output resourceGroupName string = rg.name
