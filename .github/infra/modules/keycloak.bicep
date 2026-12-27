@@ -2,8 +2,11 @@
 @description('Azure region')
 param location string
 
-@description('Existing Container Apps Environment')
-param containerAppsEnvironmentName string
+
+
+param acaEnvironmentId string
+
+param keycloakHostname string
 
 @description('Keycloak Container App name')
 param keycloakAppName string
@@ -28,20 +31,13 @@ param adminUsername string
 @description('Initial Keycloak admin password')
 param adminPassword string
 
-// Reference the existing Container Apps Environment.
-resource acaEnvironment 'Microsoft.App/managedEnvironments@2024-03-01' existing = {
-  name: containerAppsEnvironmentName
-}
-
-// ACA generates the default domain for its environment.
-var keycloakHostname = 'https://${keycloakAppName}.${acaEnvironment.properties.defaultDomain}'
 
 resource keycloak 'Microsoft.App/containerApps@2024-03-01' = {
   name: keycloakAppName
   location: location
 
   properties: {
-    managedEnvironmentId: acaEnvironment.id
+    managedEnvironmentId: acaEnvironmentId
 
     configuration: {
       activeRevisionsMode: 'Single'
