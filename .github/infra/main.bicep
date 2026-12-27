@@ -137,6 +137,15 @@ module postgres './modules/postgres.bicep' = {
   }
 }
 
+module containerAppsEnvironment './modules/container-apps-environment.bicep' = {
+  name: 'container-apps-environment-deployment'
+  scope: rg
+  params: {
+    containerAppsEnvironmentName: containerAppsEnvironmentName
+    location: location
+  }
+}
+
 module keycloak './modules/keycloak.bicep' = {
   name: 'keycloak-dev'
   scope: rg
@@ -144,7 +153,8 @@ module keycloak './modules/keycloak.bicep' = {
   params: {
     keycloakAppName: keycloakAppName
     location: location
-    containerAppsEnvironmentName: containerAppsEnvironmentName
+    keycloakHostname: containerAppsEnvironment.outputs.domainName
+    acaEnvironmentId: containerAppsEnvironment.outputs.environmentId
 
     databaseJdbcUrl: 'jdbc:postgresql://${postgres.outputs.postgresHost}:5432/${keycloakDatabaseName}?sslmode=require'
     databaseUsername: keycloakDatabaseUsername
