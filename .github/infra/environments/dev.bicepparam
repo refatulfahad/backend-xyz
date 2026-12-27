@@ -33,6 +33,18 @@ param appDatabaseName = 'app-db-dev'
 
 param keycloakDatabaseName = 'keycloak-db-dev'
 
-param postgresAdminUsername = readEnvironmentVariable('POSTGRES_ADMIN_USERNAME','')
+param postgresAdminUsername = 'postgresDev'
 
 param postgresAdminPassword = readEnvironmentVariable('POSTGRES_ADMIN_PASSWORD','')
+
+param containerAppsEnvironmentName = 'containerapps-dev'
+
+param keycloakAppName = 'keycloak-dev'
+
+param keycloakDatabaseUsername = postgresAdminUsername
+
+param keycloakDatabasePassword = postgresAdminPassword
+
+param keycloakAdminUsername = 'adminDev'
+
+param keycloakAdminPassword = readEnvironmentVariable('KEYCLOAK_ADMIN_PASSWORD','')

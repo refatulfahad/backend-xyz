@@ -85,3 +85,5 @@ output serverFqdn string = postgresServer.properties.fullyQualifiedDomainName
 output appDatabaseName string = appDatabase.name
 
 output keycloakDatabaseName string = keycloakDatabase.name
+
+output postgresHost string = postgresServer.properties.fullyQualifiedDomainName

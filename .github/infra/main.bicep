@@ -10,6 +10,20 @@ param postgresAdminUsername string
 @secure()
 param postgresAdminPassword string
 
+param keycloakAppName string
+
+param containerAppsEnvironmentName string
+
+param keycloakDatabaseUsername string
+
+@secure()
+param keycloakDatabasePassword string
+
+param keycloakAdminUsername string
+
+@secure()
+param keycloakAdminPassword string
+
 @description('Deployment environment')
 param environment string
 
@@ -123,6 +137,25 @@ module postgres './modules/postgres.bicep' = {
   }
 }
 
+module keycloak './modules/keycloak.bicep' = {
+  name: 'keycloak-dev'
+  scope: rg
+
+  params: {
+    keycloakAppName: keycloakAppName
+    location: location
+    containerAppsEnvironmentName: containerAppsEnvironmentName
+
+    databaseJdbcUrl: 'jdbc:postgresql://${postgres.outputs.postgresHost}:5432/${keycloakDatabaseName}?sslmode=require'
+    databaseUsername: keycloakDatabaseUsername
+    databasePassword: keycloakDatabasePassword
+
+    adminUsername: keycloakAdminUsername
+    adminPassword: keycloakAdminPassword
+  }
+}
+
+output keycloakUrl string = keycloak.outputs.keycloakUrl
 output postgresServerFqdn string = postgres.outputs.serverFqdn
 
 // Outputs for future deployments
