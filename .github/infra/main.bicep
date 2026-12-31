@@ -66,6 +66,12 @@ param linuxFxVersion string = 'DOTNETCORE|10.0'
 @description('ASP.NET Core environment')
 param aspNetCoreEnvironment string = 'Development'
 
+@description('Storage account name. Must be globally unique.')
+param storageAccountName string
+
+@description('Blob container name')
+param imageContainerName string
+
 // 1. Create Resource Group
 resource rg 'Microsoft.Resources/resourceGroups@2024-03-01' = {
   name: resourceGroupName
@@ -165,8 +171,22 @@ module keycloak './modules/keycloak.bicep' = {
   }
 }
 
+module blobStorage './modules/blob-storage.bicep' = {
+  name: 'blob-storage-deployment'
+  scope: rg
+  params: {
+    location: location
+    storageAccountName: storageAccountName
+    imageContainerName: imageContainerName
+
+    // Connect App Service managed identity to storage
+    backendPrincipalId: api.outputs.principalId
+  }
+}
+
 output keycloakUrl string = keycloak.outputs.keycloakUrl
 output postgresServerFqdn string = postgres.outputs.serverFqdn
+output blobContainerName string = blobStorage.outputs.blobContainerName
 
 // Outputs for future deployments
 output resourceGroupName string = rg.name
