@@ -10,7 +10,6 @@ on:
       - '.github/infra/**'
       - '.github/workflows/deploy-infrastructure.yml'
 
-on:
   workflow_dispatch:
     inputs:
       apply:
