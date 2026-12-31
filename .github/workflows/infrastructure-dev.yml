@@ -8,7 +8,7 @@ on:
       - main
     paths:
       - '.github/infra/**'
-      - '.github/workflows/deploy-infrastructure.yml'
+      - '.github/workflows/infrastructure-dev.yml'
 
   workflow_dispatch:
     inputs:
