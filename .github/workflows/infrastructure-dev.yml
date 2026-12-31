@@ -2,6 +2,14 @@
 name: Deploy Dev Infrastructure
 
 on:
+  push:
+    branches:
+      - development
+      - main
+    paths:
+      - '.github/infra/**'
+      - '.github/workflows/deploy-infrastructure.yml'
+
   workflow_dispatch:
     inputs:
       apply:
@@ -18,7 +26,12 @@ jobs:
   deploy-infrastructure:
     runs-on: ubuntu-latest
 
-    environment: xyz-dev
+    environment: ${{ github.ref_name == 'main' && 'xyz-prod' || 'xyz-dev' }}
+    
+    env:
+      ENVIRONMENT: ${{ github.ref_name == 'main' && 'prod' || 'dev' }}
+      POSTGRES_ADMIN_PASSWORD: ${{ secrets.POSTGRES_ADMIN_PASSWORD }}
+      KEYCLOAK_ADMIN_PASSWORD: ${{ secrets.KEYCLOAK_ADMIN_PASSWORD }}
 
     steps:
       - name: Checkout
@@ -33,21 +46,21 @@ jobs:
 
       - name: Validate Bicep
         run: |
-          az bicep build --file infra/main.bicep
+          az bicep build --file .github/infra/main.bicep
 
       - name: Preview Infrastructure Changes
         run: |
           az deployment sub what-if \
-            --name learning-dev-preview \
+            --name learning-${{ env.ENVIRONMENT }}-preview \
             --location southeastasia \
-            --template-file infra/main.bicep \
-            --parameters infra/environments/dev.bicepparam
+            --template-file .github/infra/main.bicep \
+            --parameters .github/infra/environments/${{ env.ENVIRONMENT }}.bicepparam
 
       - name: Apply Infrastructure Changes
         if: ${{ inputs.apply == true }}
         run: |
           az deployment sub create \
-            --name learning-dev-deployment \
+            --name learning-${{ env.ENVIRONMENT }}-deployment \
             --location southeastasia \
-            --template-file infra/main.bicep \
-            --parameters infra/environments/dev.bicepparam
+            --template-file .github/infra/main.bicep \
+            --parameters .github/infra/environments/${{ env.ENVIRONMENT }}.bicepparam
