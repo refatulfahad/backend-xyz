@@ -48,3 +48,7 @@ param keycloakDatabasePassword = postgresAdminPassword
 param keycloakAdminUsername = 'adminDev'
 
 param keycloakAdminPassword = readEnvironmentVariable('KEYCLOAK_ADMIN_PASSWORD','')
+
+param storageAccountName = 'dev-storage123'
+
+param imageContainerName = 'images'
