@@ -57,7 +57,7 @@ jobs:
             --parameters .github/infra/environments/${{ env.ENVIRONMENT }}.bicepparam
 
       - name: Apply Infrastructure Changes
-        if: ${{ inputs.apply == true }}
+        if: github.event_name == 'push' || inputs.apply == true
         run: |
           az deployment sub create \
             --name learning-${{ env.ENVIRONMENT }}-deployment \
