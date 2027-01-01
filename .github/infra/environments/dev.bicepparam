@@ -49,6 +49,6 @@ param keycloakAdminUsername = 'adminDev'
 
 param keycloakAdminPassword = readEnvironmentVariable('KEYCLOAK_ADMIN_PASSWORD','')
 
-param storageAccountName = 'dev-storage123'
+param storageAccountName = 'devStorage313'
 
-param imageContainerName = 'images'
+param imageContainerName = 'imagesDev'
