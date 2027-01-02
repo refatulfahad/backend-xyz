@@ -52,3 +52,7 @@ param keycloakAdminPassword = readEnvironmentVariable('KEYCLOAK_ADMIN_PASSWORD',
 param storageAccountName = 'storage313dev'
 
 param imageContainerName = 'imagesdev'
+
+param serviceBusNamespaceName = 'learningServicebus-dev'
+
+param notificationQueueName = 'notifications-dev'
