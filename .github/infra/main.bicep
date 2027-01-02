@@ -72,6 +72,13 @@ param storageAccountName string
 @description('Blob container name')
 param imageContainerName string
 
+@description('Globally unique Service Bus namespace name')
+param serviceBusNamespaceName string
+
+@description('Notification queue name')
+param notificationQueueName string = 'notifications'
+
+
 // 1. Create Resource Group
 resource rg 'Microsoft.Resources/resourceGroups@2024-03-01' = {
   name: resourceGroupName
@@ -184,9 +191,23 @@ module blobStorage './modules/blob-storage.bicep' = {
   }
 }
 
+module serviceBus './modules/service-bus.bicep' = {
+  name: 'service-bus-deployment'
+  scope: rg
+  params: {
+    location: location
+    serviceBusNamespaceName: serviceBusNamespaceName
+    queueName: notificationQueueName
+    backendPrincipalId: api.outputs.principalId
+  }
+}
+
 output keycloakUrl string = keycloak.outputs.keycloakUrl
 output postgresServerFqdn string = postgres.outputs.serverFqdn
 output blobContainerName string = blobStorage.outputs.blobContainerName
+output serviceBusNamespaceName string = serviceBus.outputs.namespaceName
+output notificationQueueName string = serviceBus.outputs.queueName
+output fullyQualifiedServiceBusNamespace string = serviceBus.outputs.fullyQualifiedNamespace
 
 // Outputs for future deployments
 output resourceGroupName string = rg.name
